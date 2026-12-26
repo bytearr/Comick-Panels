@@ -45,7 +45,7 @@ export const weebcentral = {
     for (const match of html.matchAll(/<a\b[^>]*href="([^"]*\/chapters\/([^"/?#]+))"[^>]*>([\s\S]*?)<\/a>/gi)) {
       const page = httpsUrl(match[1], ORIGIN);
       if (!page || new URL(page).origin !== ORIGIN) continue;
-      const number = textOf(match[3]).match(/\bChapter\s+(\d+(?:\.\d+)?)\b/i);
+      const number = textOf(match[3]).match(/\b(?:Chapter|Episode)\s+(\d+(?:\.\d+)?)\b/i);
       if (!number) continue;
       chapters.set(page, {
         id: match[2],

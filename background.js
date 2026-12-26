@@ -1,5 +1,6 @@
 import { MIN_SCORE, sameChapter, scoreManga } from "./match.js";
 import { sources } from "./parsers/index.js";
+import { checkForUpdate } from "./update.js";
 
 const CACHE = "manga3:";
 const CHAPTER_TTL = 15 * 60 * 1000;
@@ -164,7 +165,11 @@ async function publishEntry(source, entry, reader) {
         }
         pages = await entry.inflight.get(key);
       }
-      if (!pages.urls.length) continue;
+      if (!pages.urls.length) {
+        // Usually means the site changed its markup; don't report it as a missing chapter.
+        failure = new Error(`Chapter ${row.number} found, but no pages could be read`);
+        continue;
+      }
       if (!reader.active) return;
       const extra = row.scanlator || row.branch || "";
       const hit = {
@@ -202,6 +207,7 @@ async function runReader(cache, reader) {
 
 chrome.runtime.onConnect.addListener((port) => {
   if (port.name !== "find") return;
+  checkForUpdate();
   let reader = null;
   let cache = null;
   let disconnected = false;

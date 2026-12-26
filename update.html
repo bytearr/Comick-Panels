@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ComicK panels updates</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 34rem; margin: 12vh auto 0; padding: 0 20px 40px; font: 16px/1.6 system-ui, sans-serif; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
+    .actions a, button { font: inherit; padding: 9px 16px; border: 1px solid currentColor; border-radius: 6px; color: inherit; background: transparent; text-decoration: none; cursor: pointer; }
+    .actions a.main { background: #2f5bd8; border-color: #2f5bd8; color: #fff; }
+    :focus-visible { outline: 2px solid #7c9cff; outline-offset: 3px; }
+    li { margin: 4px 0; }
+    #muted { margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <h1 id="heading">ComicK panels updates</h1>
+  <p id="versions"></p>
+  <div class="actions">
+    <a class="main" href="https://github.com/bytearr/Comick-Panels/archive/refs/heads/main.zip">Download latest ZIP</a>
+    <a href="https://github.com/bytearr/Comick-Panels/commits/main" target="_blank" rel="noreferrer">What changed</a>
+  </div>
+  <ol>
+    <li>Unzip it over your current extension folder and replace the files. If you used git, run <code>git pull</code> instead.</li>
+    <li>Open <code>chrome://extensions</code> or <code>brave://extensions</code> and press the reload icon on ComicK panels.</li>
+    <li>Reload your ComicK tab.</li>
+  </ol>
+  <button id="mute" type="button"></button>
+  <p id="muted" role="status"></p>
+  <script type="module" src="update-page.js"></script>
+</body>
+</html>

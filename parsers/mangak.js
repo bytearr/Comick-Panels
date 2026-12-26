@@ -53,9 +53,11 @@ export const mangak = {
     const raw = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
     if (!raw) return [];
     const props = JSON.parse(raw[1]).props.pageProps;
-    const images = props.initialChapter && (props.initialChapter.images || props.initialChapter.pages) || [];
+    const chapterData = props.initialChapter || {};
+    const images = chapterData.images?.length ? chapterData.images : chapterData.pages || [];
     const seen = new Set();
-    return images.filter((url) => {
+    // Entries used to be plain URLs; they are now { url, width, height }.
+    return images.map((image) => typeof image === "string" ? image : image?.url).filter((url) => {
       if (typeof url !== "string" || !url.startsWith("http") || seen.has(url)) return false;
       seen.add(url);
       return true;

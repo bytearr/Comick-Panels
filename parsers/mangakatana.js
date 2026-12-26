@@ -10,6 +10,8 @@ export const mangakatana = {
 
   async search(query) {
     const html = await getText(`${ORIGIN}/?search=${encodeURIComponent(query)}&search_by=book_name`);
+    // It sometimes answers 200 with no page at all; that is not "no results".
+    if (!html.trim()) throw new Error("MangaKatana returned an empty page");
     const found = new Map();
     for (const heading of html.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi)) {
       for (const link of links(heading[1])) {

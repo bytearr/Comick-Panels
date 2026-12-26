@@ -46,7 +46,7 @@ function setup(overrides = {}) {
     alarms: { create() {}, clear() {}, onAlarm: event() },
     tabs: { onRemoved: event() }
   };
-  const context = vm.createContext({ chrome, sources: [source], MIN_SCORE, sameChapter, scoreManga, URL,
+  const context = vm.createContext({ chrome, sources: [source], checkForUpdate() {}, MIN_SCORE, sameChapter, scoreManga, URL,
     Date: class extends Date { static now() { return now; } } });
   vm.runInContext(script, context);
   function reader(tabId = 1) {
@@ -98,8 +98,10 @@ test("empty page responses are retried, not cached", async () => {
   const a = app.reader();
   await a.run();
   assert.equal(a.hits().length, 0);
+  assert.match(a.messages.at(-1).errors[0], /Chapter 1 found, but no pages/);
   await a.run();
   assert.equal(a.hits().length, 1);
+  assert.equal(a.messages.at(-1).errors.length, 0);
 });
 
 test("disconnect during discovery prevents late page requests and messages", async () => {

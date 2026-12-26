@@ -26,5 +26,7 @@ test("title scores retain exact short and international titles", () => {
   assert.equal(scoreTitle("進撃の巨人", "進撃の巨人"), 100);
   assert.equal(scoreTitle("進撃の巨人", "別の漫画"), 0);
   assert.equal(scoreTitle("My Hero", "My Heroes"), 0);
+  assert.equal(scoreTitle("The Weakling's Tower", "The Weakling’s Tower"), 100);
+  assert.equal(scoreTitle("The Weakling's Tower", "The Weaklings Tower"), 100);
   assert.equal(scoreManga("Berserk", { title: "Other", altTitles: ["Berserk"] }), 99);
 });

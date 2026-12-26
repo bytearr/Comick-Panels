@@ -12,8 +12,9 @@ Nothing else has to be installed. There is no app, no Java process, and no build
 | --- | --- |
 | MangaPill | English manga catalog; full reader images and separate group versions |
 | MangaKatana | English manga/manhwa catalog; full reader images |
-| VortexScans | Current English scanlations |
-| LikeManga | English catalog, smaller than MangaK |
+| Asura Scans | Current and brand-new English manhwa; matches alternate titles. Paid/early-access chapters are skipped |
+| HiveToons | Current English manhwa scanlations |
+| Mgeko | English manhwa/manhua catalog that picks up new series quickly |
 | MangaDex | English chapters only. Group name shows in the dropdown |
 | FlameComics | About 170 series, including finished ones |
 | MangaK | Large catalog (`mangak.io`) |
@@ -41,6 +42,14 @@ Zip this folder if you are handing it to someone else.
 After installing, open a chapter URL such as `https://comick.dev/comic/<slug>/<id>-chapter-1-en`. The first match can take a few seconds. Later chapters of the same series reuse the cached chapter list.
 
 Reload the chapter tab after you reload the extension. Chrome drops the old content script until the page loads again.
+
+## Updates
+
+Unpacked extensions do not update themselves. When you open a ComicK chapter, the extension compares its version with `manifest.json` on GitHub's `main` branch, at most once every 24 hours. If GitHub has a newer version, a tab opens with the download link and steps. Nothing is installed automatically, and no data about you or what you read is sent.
+
+Press **Don't notify me about updates** on that page to stop both the notice and the check. To turn it back on, open the extension's **Options**.
+
+Maintainers: bump `version` in `manifest.json` with every change users should get. Pushing to `main` without a bump notifies nobody.
 
 ## Caching and limits
 
@@ -92,6 +101,9 @@ manifest.json      extension manifest, version, permissions
 background.js      search, chapter match, page cache
 content.js         dropdown and images on the ComicK chapter
 content.css
+update.js          daily version check against GitHub
+update.html        update notice and options page
+update-page.js     script for update.html
 match.js           title score and chapter number compare
 parsers/           one file per source
 parsers/template/  source.example.js, not loaded

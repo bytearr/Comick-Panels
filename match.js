@@ -4,6 +4,8 @@ export function normTitle(value) {
   return String(value || "")
     .normalize("NFKD")
     .replace(/\p{M}/gu, "")
+    // "Weakling's", "Weakling’s" and "Weaklings" are the same word.
+    .replace(/['’‘ʼ`´]/g, "")
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .replace(/\s+/g, " ")

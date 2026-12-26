@@ -2,7 +2,7 @@ import { getJson } from "./http.js";
 
 function slugFromSeries(url) {
   try {
-    const parts = new URL(url, "https://vortexscans.org").pathname.split("/").filter(Boolean);
+    const parts = new URL(url, "https://hivetoons.org").pathname.split("/").filter(Boolean);
     const index = parts.indexOf("series");
     return index >= 0 ? decodeURIComponent(parts[index + 1] || "") : "";
   } catch {
@@ -13,7 +13,7 @@ function slugFromSeries(url) {
 function chapterSlug(chapter) {
   if (chapter.slug) return chapter.slug;
   try {
-    const parts = new URL(chapter.url, "https://vortexscans.org").pathname.split("/").filter(Boolean);
+    const parts = new URL(chapter.url, "https://hivetoons.org").pathname.split("/").filter(Boolean);
     const last = decodeURIComponent(parts.at(-1) || "");
     if (last.startsWith("chapter-")) return last;
   } catch { /* number fallback */ }
@@ -32,7 +32,9 @@ export function vtheme({ id, label, origin }) {
       const data = await getJson(
         `${api}/api/query?searchTerm=${encodeURIComponent(query)}&perPage=20&page=1`
       );
-      return (data.posts || []).map((post) => ({
+      // Novels share the comic's exact title but have no page images.
+      const comics = (data.posts || []).filter((post) => !post.isNovel && post.seriesType !== "NOVEL");
+      return comics.map((post) => ({
         id: post.id,
         title: post.postTitle || "",
         slug: post.slug,

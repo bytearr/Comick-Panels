@@ -1,5 +1,5 @@
 import { getText } from "./http.js";
-import { attributes, httpsUrl, links } from "./html.js";
+import { attributes, httpsUrl, links, textOf } from "./html.js";
 
 const ORIGIN = "https://mangapill.com";
 
@@ -14,7 +14,9 @@ export const mangapill = {
     for (const link of links(html)) {
       const url = httpsUrl(link.href, ORIGIN);
       if (!url || new URL(url).origin !== ORIGIN || !/^\/manga\/\d+\//.test(new URL(url).pathname) || !link.text) continue;
-      found.set(url, { id: url, title: link.text, url });
+      // The original and English titles sit in separate blocks of one link.
+      const names = [...link.html.matchAll(/<div\b[^>]*>([^<]*)<\/div>/gi)].map((match) => textOf(match[1])).filter(Boolean);
+      found.set(url, { id: url, title: names[0] || link.text, altTitles: names.slice(1), url });
     }
     return [...found.values()];
   },

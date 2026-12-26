@@ -20,7 +20,7 @@ export function attributes(tag) {
 
 export function links(html) {
   return [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)]
-    .map((match) => ({ ...attributes(match[1]), text: textOf(match[2]) }));
+    .map((match) => ({ ...attributes(match[1]), text: textOf(match[2]), html: match[2] }));
 }
 
 export function httpsUrl(value, base) {
